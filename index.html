@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Advanced Tailwind Navbar</title>
+  </head>
+
+  <body class="bg-gray-100">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed w-full top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <div class="text-2xl font-bold text-gray-800">
+            Logo<span class="text-blue-600">Brand</span>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex space-x-8 font-medium">
+            <a href="#" class="nav-link">Home</a>
+            <a href="#" class="nav-link">About</a>
+            <a href="#" class="nav-link">Services</a>
+            <a href="#" class="nav-link">Contact</a>
+          </div>
+
+          <!-- Mobile Button -->
+          <button
+            id="menuBtn"
+            aria-label="Toggle Menu"
+            class="md:hidden text-3xl focus:outline-none"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobileMenu"
+        class="md:hidden overflow-hidden max-h-0 transition-all duration-300 bg-white"
+      >
+        <div class="px-4 pb-4 space-y-2 font-medium">
+          <a href="#" class="mobile-link">Home</a>
+          <a href="#" class="mobile-link">About</a>
+          <a href="#" class="mobile-link">Services</a>
+          <a href="#" class="mobile-link">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Content (Demo) -->
+    <div class="pt-24 text-center">
+      <h1 class="text-4xl font-bold">Advanced Navbar</h1>
+      <p class="mt-4 text-gray-600">
+        Scroll, resize, and test the mobile menu.
+      </p>
+    </div>
+
+    <!-- JS -->
+    <script>
+      const btn = document.getElementById("menuBtn");
+      const menu = document.getElementById("mobileMenu");
+      const links = document.querySelectorAll(".mobile-link");
+
+      btn.addEventListener("click", () => {
+        if (menu.classList.contains("max-h-0")) {
+          menu.classList.remove("max-h-0");
+          menu.classList.add("max-h-96");
+          btn.textContent = "✕";
+        } else {
+          menu.classList.add("max-h-0");
+          menu.classList.remove("max-h-96");
+          btn.textContent = "☰";
+        }
+      });
+
+      // Close menu on link click
+      links.forEach((link) => {
+        link.addEventListener("click", () => {
+          menu.classList.add("max-h-0");
+          menu.classList.remove("max-h-96");
+          btn.textContent = "☰";
+        });
+      });
+    </script>
+
+    <!-- Tailwind Custom Styles -->
+    <style>
+      .nav-link {
+        color: #374151;
+        position: relative;
+        transition: color 0.3s;
+      }
+      .nav-link:hover {
+        color: #2563eb;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        background: #2563eb;
+        left: 0;
+        bottom: -6px;
+        transition: width 0.3s;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .mobile-link {
+        display: block;
+        padding: 12px 0;
+        color: #374151;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .mobile-link:hover {
+        color: #2563eb;
+      }
+    </style>
+  </body>
+</html>
